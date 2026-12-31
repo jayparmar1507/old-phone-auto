@@ -55,7 +55,9 @@ object AppUpdater {
         activity.lifecycleScope.launch {
             try {
                 val info = UpdateChecker.check(activity).getOrNull() ?: return@launch
-                prefs.edit().putLong(KEY_LAST_CHECK, System.currentTimeMillis()).apply()
+                // An update stays on offer until it is installed or put off with "Later", so leaving to
+                // grant the install permission does not lose it.
+                if (!info.isUpdateAvailable) snooze(activity)
                 // Never put a question over a drive that started while the check was running.
                 if (info.isUpdateAvailable && !App.provide(activity).commManager.isConnected) {
                     prompt(activity, info)
@@ -75,8 +77,13 @@ object AppUpdater {
             .setTitle(R.string.update_available_title)
             .setMessage(activity.getString(R.string.update_ready_message, info.latestVersionName, info.currentVersionName))
             .setPositiveButton(R.string.update_now) { _, _ -> download(activity, apkUrl) }
-            .setNegativeButton(R.string.update_later, null)
+            .setNegativeButton(R.string.update_later) { _, _ -> snooze(activity) }
             .show()
+    }
+
+    private fun snooze(context: Context) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit().putLong(KEY_LAST_CHECK, System.currentTimeMillis()).apply()
     }
 
     private fun download(activity: FragmentActivity, apkUrl: String) {

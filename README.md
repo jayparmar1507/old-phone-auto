@@ -10,6 +10,20 @@ your main phone connects to it by USB or wireless and shows Android Auto on it.
 
 Developer mode is not needed.
 
+## Connect by wireless
+
+The app uses **Native** wireless mode by default, so the main phone needs no extra app.
+
+1. On the main phone, install or update Android Auto, and turn on Bluetooth and Wi-Fi.
+2. On the old phone, run the setup, choose Wi-Fi as the connection and allow the permissions it asks for.
+3. Pair the two phones over Bluetooth, then open Old Phone Auto and accept Android Auto on the main phone.
+
+On a Xiaomi or Redmi phone, also allow **Autostart** for the app and set its battery saver to
+**No restrictions**, or the system may close it. If the app cannot create its Wi-Fi network, disconnect
+the old phone from other Wi-Fi, or tap the message to use its hotspot instead.
+
+The main phone must be an Android phone. iPhones use CarPlay, which needs an Apple certificate this app does not include.
+
 ## Updates
 
 The app looks for a new version when it opens, at most every 12 hours and never while Android Auto
