@@ -1,0 +1,77 @@
+name: Build and release
+
+# Every push to main that changes the app becomes a new version, which installed apps then offer.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+
+      - name: Install NDK and CMake
+        run: |
+          for attempt in 1 2 3; do
+            sdkmanager "ndk;29.0.14206865" "cmake;3.22.1" && exit 0
+            sleep 15
+          done
+          exit 1
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Updater tests
+        run: ./gradlew :app:testGithubDebugUnitTest --tests '*UpdateLinkPolicyTest' --tests '*UpdateSchedulePolicyTest'
+
+      # SIGNING_KEY is the base64 text of release-key.jks. Updates only install over an app signed
+      # with the same key, so it must never change. The file's password is not the secret; the file is.
+      - name: Unpack signing key
+        id: key
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "::warning::No SIGNING_KEY secret yet, so nothing is released. See README.md."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            printf '%s' "$SIGNING_KEY" | base64 -di > release-key.jks
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build APK
+        env:
+          KEYSTORE_PASSWORD: oldphoneauto
+          KEY_PASSWORD: oldphoneauto
+        run: ./gradlew :app:assembleGithubRelease -PbuildNumber=${{ github.run_number }} --stacktrace
+
+      - name: Publish release
+        if: steps.key.outputs.present == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" \
+            app/build/outputs/apk/github/release/*.apk \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Old Phone Auto 1.0.${{ github.run_number }}" --generate-notes
