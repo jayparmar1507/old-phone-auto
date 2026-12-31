@@ -81,7 +81,7 @@
                     <TextView
                         android:id="@+id/home_wifi_name"
                         style="@style/HomeCardText"
-                        android:fontFamily="sans-serif-medium"
+                        app:fontFamily="@font/overpass"
                         android:maxLines="1"
                         android:ellipsize="end"
                         android:textSize="@dimen/home_wifi_name_text" />
@@ -103,7 +103,7 @@
                         android:paddingRight="@dimen/home_wifi_chip_padding_h"
                         android:paddingTop="1dp"
                         android:paddingBottom="1dp"
-                        android:fontFamily="sans-serif-medium"
+                        app:fontFamily="@font/overpass"
                         android:maxLines="1"
                         android:textSize="@dimen/home_card_kicker"
                         android:visibility="gone" />
@@ -136,6 +136,7 @@
 
             <TextView
                 android:id="@+id/home_countdown"
+            app:fontFamily="@font/overpass"
                 android:layout_width="@dimen/home_countdown_size"
                 android:layout_height="@dimen/home_countdown_size"
                 android:background="@drawable/home_countdown_ring"
@@ -156,7 +157,6 @@
             android:id="@+id/home_primary_kicker"
             style="@style/HomeCardText"
             android:maxLines="1"
-            android:textAllCaps="true"
             android:textSize="@dimen/home_card_kicker"
             android:textStyle="bold" />
 
@@ -236,6 +236,7 @@
                  the label would otherwise end as "Connect over ...". -->
             <TextView
                 android:id="@+id/home_primary_action"
+            app:fontFamily="@font/overpass"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/home_cta_height"
                 android:layout_weight="1"
@@ -248,11 +249,11 @@
                 android:ellipsize="end"
                 android:clickable="true"
                 android:focusable="true"
-                android:fontFamily="sans-serif-medium"
                 android:textSize="@dimen/home_cta_text" />
 
             <TextView
                 android:id="@+id/home_primary_cancel"
+            app:fontFamily="@font/overpass"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/home_secondary_cta_height"
                 android:layout_gravity="center_vertical"
@@ -313,6 +314,7 @@
 
                 <TextView
                     android:id="@+id/home_info_speed"
+            app:fontFamily="@font/overpass"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:maxLines="1"
@@ -336,6 +338,7 @@
 
         <TextView
             android:id="@+id/home_info_date"
+            app:fontFamily="@font/overpass"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:ellipsize="end"

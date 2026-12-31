@@ -9,3 +9,4 @@ Fork of andreknieriem/open-headunit (imported at 3b9ffc71fbd4). Android Auto rec
 - Version is `1.0.<workflow run number>`. Never rename or recreate `release.yml`: its run number would restart at 1 and phones would ignore the updates.
 - Signing key: repository secret `SIGNING_KEY`. Never commit or replace it.
 - AGPL-3.0: keep LICENSE, upstream credits and the copyright line in About.
+- Look: road signs. Flat asphalt background, one sign panel with an inset white line, Overpass type. Green = wireless, blue = USB, brown = Self Mode, yellow = warnings. Colors in `res/values*/colors.xml`, drawing in `utils/HomeUiHelper.kt`. No gradients or glows.

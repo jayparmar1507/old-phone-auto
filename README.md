@@ -43,7 +43,9 @@ apps can no longer be updated and must be removed and installed again.
 
 Based on [Open Headunit](https://github.com/andreknieriem/open-headunit) (formerly Headunit Revived)
 by André Rinas, itself based on headunit by Michael Reid. Imported at commit `3b9ffc71fbd4` on
-31 December 2026 and changed since: own name and package id, and updates installed inside the app.
+31 December 2026 and changed since: own name, package id and look, and updates installed inside the app.
 Their guide is in [docs/UPSTREAM_README.md](docs/UPSTREAM_README.md).
+
+The Overpass typeface (`app/src/main/res/font`) is under the SIL Open Font License 1.1, see [docs/OVERPASS_LICENSE.txt](docs/OVERPASS_LICENSE.txt).
 
 Licensed under the GNU AGPL v3, see [LICENSE](LICENSE). Not affiliated with Google or Android Auto.

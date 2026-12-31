@@ -2065,12 +2065,12 @@
     <string name="home_title_phone_detected_generic">Phone detected</string>
     <string name="home_title_usb_ready">Plug in your phone</string>
     <string name="home_title_wifi_ready">Connect wirelessly</string>
-    <string name="home_title_self_ready">Android Auto on this unit</string>
+    <string name="home_title_self_ready">Android Auto on this phone</string>
     <string name="home_subtitle_searching">Open Android Auto on the phone if it does not show up</string>
     <string name="home_subtitle_usb">Over USB cable</string>
     <string name="home_subtitle_usb_dongle">Wirelessly</string>
     <string name="home_subtitle_wifi">Over WiFi</string>
-    <string name="home_subtitle_self">Runs Android Auto on the radio itself</string>
+    <string name="home_subtitle_self">Runs Android Auto on this phone, no second phone needed</string>
     <string name="home_action_back_to_android_auto">Back to Android Auto</string>
     <string name="home_action_connect_now">Connect now</string>
     <string name="home_action_search_again">Search again</string>

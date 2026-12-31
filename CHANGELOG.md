@@ -2,6 +2,7 @@
 
 - First version, based on Open Headunit 4.3.0-beta1
 - Updates download and install inside the app
+- New look modelled on road signs, new icon
 
 # Changelog
 ### 4.3.0-beta1

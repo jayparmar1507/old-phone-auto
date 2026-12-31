@@ -379,10 +379,11 @@ object HomeUiHelper {
                 }
                 TileState.CONNECTING -> {
                     val strokePx = dp(context, 2)
+                    val edge = blend(color, Color.WHITE, 0.45f)
                     val frame = pressable(
                         palette.ripple,
-                        { shape(palette.tile, radius, palette.fill(color), strokePx) },
-                        { shape(palette.tilePressed, radius, palette.fill(color), strokePx) }
+                        { shape(palette.tile, radius, palette.fill(edge), strokePx) },
+                        { shape(palette.tilePressed, radius, palette.fill(edge), strokePx) }
                     )
                     // The same light as the progress bar, across the whole tile, icon and label included.
                     val shine = startTileShine(tile, withAlpha(color, TILE_SHINE_ALPHA), radius)
@@ -643,10 +644,10 @@ object HomeUiHelper {
         val cancelRadius = resources.getDimension(R.dimen.home_secondary_cta_height) / 2f
         val iconTile = rootView.findViewById<View>(R.id.home_primary_icon_tile)
 
-        if (!palette.isDark) {
-            // Day: the whole card wears the connection's color, as see-through as the panels.
+        if (palette.mode != Mode.EXTREME_DARK) {
+            // A road sign: the whole card wears the connection's color, deeper at night, inside a white border.
             val shade = ColorUtils.darkenColor(color, 0.78f)
-            card.background = rounded(palette.fill(color), panelRadius)
+            card.background = sign(context, palette.fill(color), panelRadius, palette.text)
             iconTile?.background = rounded(palette.fill(shade), tileRadius)
             icon?.clearColorFilter()
             listOf(kicker, title, subtitle, detail).forEach { it?.setTextColor(Color.WHITE) }
@@ -664,7 +665,7 @@ object HomeUiHelper {
             return
         }
 
-        // Night: a neutral card, so the screen does not glow. The color stays on the kicker, the
+        // Extreme dark: a neutral card, so the screen does not glow. The color stays on the kicker, the
         // icon and the button, which is what the driver looks for.
         val strokePx = dp(context, 1)
         card.background = shape(palette.panel, panelRadius, palette.panelStroke, strokePx)
@@ -804,7 +805,7 @@ object HomeUiHelper {
         val radius = context.resources.getDimension(R.dimen.home_cta_height) / 2f
         val textColor: Int
         val mutedColor: Int
-        if (!palette.isDark) {
+        if (palette.mode != Mode.EXTREME_DARK) {
             textColor = Color.WHITE
             mutedColor = withAlpha(Color.WHITE, 0xCC)
             band?.setTextColor(Color.WHITE)
@@ -1169,12 +1170,13 @@ object HomeUiHelper {
         val track = rootView.findViewById<View>(R.id.home_primary_progress) ?: return
         val fill = rootView.findViewById<View>(R.id.home_primary_progress_fill) ?: return
         val radius = dp(context, 3).toFloat()
-        // Day cards wear the connection's color, so the bar is white on it; night cards are neutral.
-        val fillColor = if (palette.isDark) color else Color.WHITE
+        // The sign wears the connection's color, so the bar is white on it; the extreme dark card is neutral.
+        val neutralCard = palette.mode == Mode.EXTREME_DARK
+        val fillColor = if (neutralCard) color else Color.WHITE
         track.background = rounded(withAlpha(fillColor, PROGRESS_TRACK_ALPHA), radius)
         fill.background = rounded(fillColor, radius)
         // White would vanish on the day card's white bar, so there the light is the card's color.
-        val shine = if (palette.isDark) withAlpha(Color.WHITE, SHINE_ALPHA_AT_NIGHT) else withAlpha(color, SHINE_ALPHA_ON_DAY)
+        val shine = if (neutralCard) withAlpha(Color.WHITE, SHINE_ALPHA_AT_NIGHT) else withAlpha(color, SHINE_ALPHA_ON_DAY)
         rootView.findViewById<View>(R.id.home_primary_progress_shine)?.background = GradientDrawable(
             GradientDrawable.Orientation.LEFT_RIGHT,
             intArrayOf(Color.TRANSPARENT, shine, Color.TRANSPARENT)
@@ -1372,6 +1374,13 @@ object HomeUiHelper {
         Connection.USB -> R.drawable.ic_usb_white
         Connection.WIFI -> R.drawable.ic_network_wifi_white
         Connection.SELF -> R.drawable.ic_launch_white
+    }
+
+    /** A sign panel: [color] with a thin [border] line set in from the edge, as on motorway signs. */
+    private fun sign(context: Context, @ColorInt color: Int, radiusPx: Float, @ColorInt border: Int): Drawable {
+        val inset = dp(context, 5)
+        val line = shape(Color.TRANSPARENT, (radiusPx - inset).coerceAtLeast(0f), border, dp(context, 2))
+        return LayerDrawable(arrayOf(rounded(color, radiusPx), line)).apply { setLayerInset(1, inset, inset, inset, inset) }
     }
 
     private fun rounded(color: Int, radiusPx: Float) = GradientDrawable().apply {
